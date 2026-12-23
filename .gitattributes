@@ -1,0 +1,4 @@
+# Los scripts y la configuración se usan en Linux: finales de línea LF,
+# aunque el repositorio se edite desde Windows.
+* text=auto eol=lf
+*.png binary
