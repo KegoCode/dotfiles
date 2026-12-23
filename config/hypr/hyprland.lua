@@ -36,6 +36,21 @@ hl.monitor({
     position = "auto",
     scale    = "auto",
 })
+-- Kego: con "auto", Hyprland calcula la escala con el tamaño de la pantalla. La del portátil
+-- (15,6" a 1920x1080) saldría al 150 %; así queda al 125 %, como en Windows.
+hl.monitor({
+    output   = "eDP-1",
+    mode     = "preferred",
+    position = "auto",
+    scale    = 1.25,
+})
+-- Kego: las máquinas virtuales dicen que su pantalla mide 0 mm, y "auto" las pondría al 200 %.
+hl.monitor({
+    output   = "Virtual-1",
+    mode     = "preferred",
+    position = "auto",
+    scale    = 1,
+})
 
 
 ---------------------
