@@ -1,0 +1,82 @@
+# Comprueba cada PR antes de fusionarlo. Si algo falla, el PR sale en rojo.
+# Los cambios que solo tocan archivos .md no lo ejecutan.
+name: Comprobar PR
+
+on:
+  pull_request:
+    paths-ignore: ["**.md"]
+  workflow_dispatch:        # Botón "Run workflow" para lanzarla a mano
+
+permissions:
+  contents: read
+
+# Si llega otro commit al mismo PR, se cancela la comprobación anterior.
+concurrency:
+  group: comprobar-pr-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  scripts:
+    name: Scripts
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: Finales de línea de Linux
+        run: |
+          if git grep -lI $'\r'; then echo "::error::Estos archivos tienen finales de línea de Windows (CRLF)."; exit 1; fi
+      - name: Permiso de ejecución
+        run: |
+          if git ls-files -s '*.sh' | grep -v '^100755'; then echo "::error::Dales permiso con: git update-index --chmod=+x archivo"; exit 1; fi
+      - name: Sintaxis de bash
+        run: git ls-files -z '*.sh' '*.bash' | xargs -0 -n1 bash -n
+      - name: ShellCheck
+        run: git ls-files -z '*.sh' '*.bash' | xargs -0 shellcheck --severity=warning
+
+  instalador:
+    name: Instalador
+    runs-on: ubuntu-latest
+    container: archlinux:latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: Instalar, repetir y deshacer en carpetas ficticias
+        # El instalador no se ejecuta como root.
+        run: |
+          useradd -m prueba
+          cp -r . /home/prueba/dotfiles && chown -R prueba: /home/prueba/dotfiles
+          runuser -u prueba -- bash /home/prueba/dotfiles/pruebas/probar-instalador.sh
+
+  hyprland:
+    name: Configuración de Hyprland
+    runs-on: ubuntu-latest
+    container: archlinux:latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Instalar Hyprland
+        run: pacman -Syu --noconfirm --needed hyprland > /tmp/pacman.log 2>&1 || { tail -n 30 /tmp/pacman.log; exit 1; }
+      - name: Comprobar hyprland.lua, ya instalado
+        # Hyprland no se ejecuta como root. "config ok" es lo que dice cuando no hay errores.
+        run: |
+          useradd -m prueba
+          install -d -o prueba -m 700 /tmp/prueba
+          cp -r . /home/prueba/dotfiles && chown -R prueba: /home/prueba/dotfiles
+          runuser -u prueba -- env HOME=/home/prueba /home/prueba/dotfiles/instalar.sh
+          runuser -u prueba -- env HOME=/home/prueba XDG_RUNTIME_DIR=/tmp/prueba \
+            Hyprland --verify-config -c /home/prueba/.config/hypr/hyprland.lua 2>&1 | tee /tmp/hyprland.log
+          grep -q 'config ok' /tmp/hyprland.log
+
+  paquetes:
+    name: Paquetes
+    runs-on: ubuntu-latest
+    container: archlinux:latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: Todos existen en los repositorios de Arch
+        # -Sp solo muestra lo que se descargaría.
+        run: |
+          pacman -Sy
+          sed 's/#.*//; s/[[:space:]]//g; /^$/d' paquetes.txt | xargs pacman -Sp --print-format '%n' > /tmp/paquetes
+          echo "$(wc -l < /tmp/paquetes) paquetes con sus dependencias"

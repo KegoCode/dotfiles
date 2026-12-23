@@ -1,0 +1,114 @@
+/* karch: estilo de waybar con los colores del arranque, a juego con los bordes de Hyprland. */
+
+@define-color fondo    #111821;
+@define-color texto    #c8d3df;
+@define-color tenue    #8391a3;
+@define-color amarillo #ffc857;
+@define-color cian     #33ccff;
+@define-color verde    #00ff99;
+@define-color rojo     #ff5c7a;
+
+* {
+    font-family: "JetBrainsMono Nerd Font", "Noto Sans", sans-serif;
+    font-size: 13px;
+    min-height: 0;
+}
+
+window#waybar {
+    background: alpha(@fondo, 0.95);
+    color: @texto;
+}
+
+/* La K abre el lanzador. La dibuja arranque/generar.py, en el repositorio karch. */
+#custom-karch {
+    background: url("k.png") no-repeat center;
+    background-size: 18px 18px;
+    padding: 0 18px;
+}
+
+/* Escritorios: gris si está vacío, verde si tiene ventanas, cian el que ves. */
+#workspaces button {
+    padding: 0 9px;
+    color: @verde;
+    border-radius: 0;
+    border-bottom: 2px solid transparent;
+}
+
+#workspaces button label {
+    font-size: 16px;
+}
+
+#workspaces button.empty {
+    color: @tenue;
+}
+
+#workspaces button.active {
+    color: @cian;
+    border-bottom-color: @cian;
+}
+
+#workspaces button.urgent {
+    color: @rojo;
+}
+
+#workspaces button:hover {
+    background: alpha(@texto, 0.08);
+}
+
+#window {
+    padding: 0 12px;
+    color: @tenue;
+}
+
+#clock,
+#network,
+#bluetooth,
+#pulseaudio,
+#backlight,
+#power-profiles-daemon,
+#battery,
+#tray,
+#custom-sesion {
+    padding: 0 10px;
+}
+
+#clock {
+    font-weight: bold;
+}
+
+#bluetooth.connected {
+    color: @cian;
+}
+
+#battery.charging {
+    color: @verde;
+}
+
+#battery.warning:not(.charging) {
+    color: @amarillo;
+}
+
+#battery.critical:not(.charging) {
+    color: @rojo;
+}
+
+#network.disconnected,
+#pulseaudio.muted,
+#bluetooth.disabled,
+#bluetooth.off {
+    color: @tenue;
+}
+
+#custom-sesion {
+    color: @cian;
+    padding-right: 14px;
+}
+
+tooltip {
+    background: @fondo;
+    border: 1px solid @cian;
+}
+
+tooltip label {
+    color: @texto;
+}

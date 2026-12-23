@@ -1,0 +1,31 @@
+// karch: resumen del sistema (fastfetch). Opciones: https://github.com/fastfetch-cli/fastfetch/wiki
+{
+    "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+    "logo": {
+        // La K, dibujada por arranque/generar.py (en el repositorio karch). Colores: el degradado de cian a verde.
+        "type": "file",
+        "source": "~/.config/fastfetch/karch.txt",
+        "color": {
+            "1": "38;2;51;204;255", "2": "38;2;41;214;235", "3": "38;2;31;224;214",
+            "4": "38;2;20;235;194", "5": "38;2;10;245;173", "6": "38;2;0;255;153"
+        },
+        "padding": { "top": 3, "left": 2, "right": 5 }
+    },
+    "display": { "separator": "  " },
+    "modules": [
+        { "type": "title", "color": { "user": "bright_blue", "host": "bright_blue" } },
+        { "type": "host",     "key": "╭─ 󰌢 equipo   ", "keyColor": "bright_green" },
+        { "type": "cpu",      "key": "├─ 󰻠 cpu      ", "keyColor": "bright_green" },
+        { "type": "gpu",      "key": "├─ 󰍛 gráfica  ", "keyColor": "bright_green" },
+        { "type": "memory",   "key": "├─ 󰑭 memoria  ", "keyColor": "bright_green" },
+        { "type": "disk",     "key": "╰─ 󰋊 disco    ", "keyColor": "bright_green", "folders": "/" },
+        "break",
+        { "type": "os",       "key": "╭─ 󰌽 sistema  ", "keyColor": "bright_blue" },
+        { "type": "kernel",   "key": "├─ 󰒓 kernel   ", "keyColor": "bright_blue" },
+        { "type": "wm",       "key": "├─ 󰖲 ventanas ", "keyColor": "bright_blue" },
+        { "type": "packages", "key": "├─ 󰏖 paquetes ", "keyColor": "bright_blue" },
+        { "type": "uptime",   "key": "╰─ 󰅐 encendido", "keyColor": "bright_blue" },
+        "break",
+        { "type": "colors", "symbol": "circle" }
+    ]
+}
