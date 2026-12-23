@@ -1,0 +1,3 @@
+# Paquetes del AUR que abren los atajos. ./instalar.sh --paquetes los instala si tienes paru o yay.
+brave-bin                     # Super+F
+visual-studio-code-bin        # Super+N

@@ -1,3 +1,125 @@
 # dotfiles
 
-Mi escritorio para Arch Linux: Hyprland, barra, lanzador, terminal y Neovim.
+Mi escritorio para Arch Linux: Hyprland, barra, lanzador, terminal y Neovim. Cian `#33ccff` y verde `#00ff99` sobre `#0b0e14`, con atajos al estilo de Qtile. Nació en [karch](https://github.com/KegoCode/karch), pero funciona en cualquier Arch con Hyprland 0.57 o posterior.
+
+![Escritorio con fastfetch, una terminal y btop](capturas/escritorio.png)
+
+| Lanzador y notificaciones | Pantalla de bloqueo |
+|---|---|
+| ![Lanzador](capturas/lanzador.png) | ![Pantalla de bloqueo](capturas/bloqueo.png) |
+
+## Instalar
+
+El repositorio es privado, así que primero hay que iniciar sesión en GitHub:
+
+```bash
+sudo pacman -S --needed git github-cli
+gh auth login
+gh repo clone KegoCode/dotfiles ~/dotfiles
+cd ~/dotfiles
+```
+
+Mira qué haría, sin cambiar nada:
+
+```bash
+./instalar.sh --ver
+```
+
+Y elige una de las dos:
+
+```bash
+./instalar.sh              # Solo la configuración
+./instalar.sh --paquetes   # También los programas que usa
+```
+
+Después cierra la sesión y vuelve a entrar.
+
+- **Lo que ya tenías** se guarda antes en `~/.local/state/dotfiles/original/`.
+- **Se puede repetir** las veces que quieras: solo cambia lo que falte.
+- **No borres `~/dotfiles`:** los archivos de `~/.config` son enlaces a esa carpeta. Si la mueves, ejecuta `./instalar.sh` otra vez.
+- **Los paquetes** están en `paquetes.txt` y `paquetes-aur.txt` (estos necesitan `paru` o `yay`). `--paquetes` también actualiza el sistema, porque Arch no admite actualizaciones a medias.
+- **No toca** nada fuera de tu carpeta personal, salvo los paquetes si los pides. Tampoco el inicio de sesión: si no tienes uno, abre Hyprland con `start-hyprland`.
+
+### En otro equipo
+
+Está hecho para mi portátil. Revisa esto:
+
+| Qué | Dónde se cambia |
+|---|---|
+| Teclado latinoamericano | `kb_layout` en `config/hypr/hyprland.lua` |
+| Fecha en español de Colombia. Sin ese idioma en el sistema, no sale el reloj de la barra | Actívalo: descomenta `es_CO.UTF-8` en `/etc/locale.gen` y ejecuta `sudo locale-gen`. O cambia `locale` en `config/waybar/config.jsonc` |
+| Clic en la red abre `impala`, que necesita `iwd` | Con NetworkManager, cambia `foot impala` por `foot nmtui` en `config/waybar/config.jsonc` |
+| Bloquea a los 5 minutos y suspende a los 30 | `config/hypr/hypridle.conf` |
+| Modo oscuro en Firefox y los programas GTK 4 | `gsettings set org.gnome.desktop.interface color-scheme prefer-dark` |
+
+Los servidores de lenguajes de Neovim necesitan `npm`: instálalo con `mise use -g node@lts` o `sudo pacman -S npm`.
+
+## Actualizar
+
+```bash
+cd ~/dotfiles && git pull && ./instalar.sh
+```
+
+Recarga Hyprland con **Super+Ctrl+R**. Para la barra y las notificaciones, cierra la sesión y vuelve a entrar.
+
+## Deshacer
+
+```bash
+./instalar.sh --deshacer
+```
+
+Quita los enlaces y devuelve lo que había antes. Si cambiaste algo después de instalar, no lo borra: queda en `~/.local/state/dotfiles/reemplazado/`. No desinstala paquetes. También vale `--deshacer --ver`.
+
+## Atajos
+
+**Super** es la tecla Windows. **Super+F1** muestra la lista completa.
+
+| Atajo | Acción |
+|---|---|
+| Super+Enter / Super+Ctrl+Enter | Terminal (Alacritty) / terminal de reserva (foot) |
+| Super+Espacio | Buscar y abrir un programa |
+| Super+F / Super+N | Brave / VS Code |
+| Super+E / Super+Mayús+E | Archivos (Thunar) / archivos en la terminal (yazi) |
+| Super+Q | Cerrar la ventana |
+| Super+H J K L o flechas | Pasar a otra ventana; con Mayús, moverla |
+| Super+V / Super+T | Ventana flotante / cambiar la división |
+| Super+1…0 | Ir a un escritorio; con Mayús, llevar la ventana |
+| Super+B | Mostrar u ocultar la barra |
+| Super+Mayús+V | Historial del portapapeles |
+| Impr Pant / Mayús+Impr Pant / Super+Impr Pant | Captura de la pantalla / de una zona / de una zona para dibujar encima |
+| Super+Ctrl+L / Super+M | Bloquear / menú de sesión |
+
+En la terminal: `ll`, `lt`, `z carpeta`, `lg` (lazygit), `gst`, `dcu` (docker compose up), `mkcd`, `abrir`, `copiar`, `actualizar`. Están todos en `config/bash/terminal.bash`.
+
+## Qué hay y dónde va
+
+Cada archivo de `config/` va a la misma ruta de `~/.config/`:
+
+| Carpeta | Qué es |
+|---|---|
+| `config/hypr/` | Hyprland, bloqueo, inactividad, fondo, luz nocturna, scripts y lista de teclas |
+| `config/waybar/`, `config/mako/`, `config/fuzzel/` | Barra, notificaciones y lanzador |
+| `config/alacritty/`, `config/foot/` | Terminales |
+| `config/bash/terminal.bash` | Prompt, alias y herramientas. Lo carga un bloque que se añade a `~/.bashrc` |
+| `config/nvim/` | Neovim con LazyVim |
+| `config/btop/`, `config/fastfetch/` | Monitor y resumen del sistema |
+| `config/gtk-3.0/`, `config/gtk-4.0/` | Modo oscuro en los programas GTK |
+| `config/mimeapps.list` | Con qué programa se abre cada archivo |
+
+Son enlaces, menos `btop.conf` y `mimeapps.list`, que se copian porque los programas los reescriben. Si uno de esos dos ha cambiado, el instalador lo respeta.
+
+## Cambiar algo
+
+Edita el archivo en `~/dotfiles` o en `~/.config`: es el mismo. Un archivo nuevo dentro de `config/` se instala solo al repetir `./instalar.sh`. Si cambias un atajo, cámbialo también en `config/hypr/teclas.txt`.
+
+Cada PR se comprueba en GitHub: scripts, instalador, configuración de Hyprland y paquetes. Para hacerlo en tu equipo:
+
+```bash
+bash pruebas/probar-instalador.sh
+Hyprland --verify-config
+```
+
+## Créditos
+
+- `hyprland.lua`, `hyprlock.conf` y `hypridle.conf` parten de los ejemplos oficiales de [Hyprland](https://github.com/hyprwm/Hyprland), [hyprlock](https://github.com/hyprwm/hyprlock) y [hypridle](https://github.com/hyprwm/hypridle) (licencia BSD de 3 cláusulas).
+- `nvim/lua/config/lazy.lua` parte de la [plantilla de LazyVim](https://github.com/LazyVim/starter) (licencia Apache 2.0).

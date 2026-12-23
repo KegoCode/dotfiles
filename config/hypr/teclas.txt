@@ -1,0 +1,31 @@
+Super + F1 / Super + ?        Esta ayuda (? es la tecla a la derecha del 0)
+Super + Enter                 Terminal
+Super + Ctrl + Enter          Terminal de reserva, por si la otra no abre
+Super + Espacio / Super + R   Buscar y abrir un programa
+Super + F                     Navegador (Brave)
+Super + N                     VS Code
+Super + E                     Archivos
+Super + Mayús + E             Archivos en la terminal
+Super + Q / Super + C         Cerrar la ventana
+Super + H J K L o flechas     Pasar a otra ventana: izquierda, abajo, arriba, derecha
+Super + Mayús + H J K L       Mover la ventana (también con las flechas)
+Super + Tab                   Ventana siguiente
+Super + V                     Ventana flotante o en mosaico
+Super + T                     Cambiar la división: lado a lado o arriba y abajo
+Super + P                     Ventana en mosaico con su tamaño propio
+Super + arrastrar             Mover (clic izquierdo) o cambiar tamaño (derecho)
+Super + 1…0                   Ir a un escritorio
+Super + Mayús + 1…0           Llevar la ventana a otro escritorio
+Super + rueda del ratón       Escritorio siguiente o anterior
+Super + S                     Mostrar u ocultar el escritorio oculto
+Super + Mayús + S             Llevar la ventana al escritorio oculto
+Super + B                     Mostrar u ocultar la barra
+Super + Mayús + V             Historial del portapapeles
+Super + Mayús + C             Copiar el color de un punto de la pantalla
+Impr Pant                     Captura de toda la pantalla
+Mayús + Impr Pant             Captura de una zona
+Super + Impr Pant             Captura de una zona para dibujar encima
+Super + Ctrl + L              Bloquear la pantalla
+Super + Ctrl + R              Recargar la configuración de Hyprland
+Super + Ctrl + Q              Cerrar sesión
+Super + M                     Menú: bloquear, suspender, reiniciar, apagar…

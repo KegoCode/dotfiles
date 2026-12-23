@@ -1,0 +1,25 @@
+# karch: notificaciones (mako) con los colores del arranque. Opciones: man 5 mako.
+# Para aplicar los cambios:  makoctl reload
+font=JetBrainsMono Nerd Font 10
+width=340
+height=140
+margin=10
+padding=12
+border-size=2
+border-radius=10
+max-icon-size=48
+default-timeout=6000
+
+background-color=#111821f2
+text-color=#c8d3df
+border-color=#33ccff
+progress-color=over #22303d
+
+[urgency=low]
+border-color=#00ff99
+
+# Las urgentes no desaparecen hasta que las cierras.
+[urgency=critical]
+text-color=#ff5c7a
+border-color=#ff5c7a
+default-timeout=0
