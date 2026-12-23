@@ -7,6 +7,7 @@
 #  Lo que hubiera antes se guarda en ~/.local/state/dotfiles.
 #  Se puede ejecutar las veces que haga falta.
 # ============================================================
+# shellcheck disable=SC2034  # APARTADO y GUARDADO también se leen por su nombre, en dentro_de
 set -Eeuo pipefail
 
 ayuda() {
@@ -231,7 +232,7 @@ poner_bloque() {
       fi
       decir "  sustituir el bloque de karch de ~/.bashrc por ~/.config/bash/terminal.bash"
     fi
-    texto=$(sin_bloque "$f" "$KARCH_INICIO" "$KARCH_FIN" fi)
+    texto=$(sin_bloque "$f" "$KARCH_INICIO" "$KARCH_FIN" "fi")
     if [[ -n $texto ]]; then texto+=$'\n\n'; fi
   elif [[ -e $f ]]; then
     aviso "Tu ~/.bashrc no es un archivo. No lo cambio."

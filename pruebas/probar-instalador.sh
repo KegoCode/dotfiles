@@ -31,7 +31,11 @@ foto() {
   (cd "$HOME" && find . -path "$fuera" -prune -o -printf '%y %m %p %l\n' | sort \
     && find . -path "$fuera" -prune -o -type f -print0 | sort -z | xargs -0r sha256sum)
 }
-igual() { diff <(printf '%s\n' "$1") <(printf '%s\n' "$2"); }
+igual() {
+  if [[ $1 == "$2" ]]; then return 0; fi
+  printf '    se esperaba:\n%s\n    y hay:\n%s\n' "$1" "$2"
+  return 1
+}
 
 caso_1() {
   caso "1. Carpeta personal vacía"
