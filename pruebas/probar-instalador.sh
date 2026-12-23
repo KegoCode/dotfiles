@@ -46,6 +46,7 @@ caso_1() {
   comprobar "Hyprland, enlazado" enlace hypr/hyprland.lua
   comprobar "Neovim, enlazado" enlace nvim/lua/plugins/karch.lua
   comprobar "btop.conf, copiado" test -f "$HOME/.config/btop/btop.conf" -a ! -L "$HOME/.config/btop/btop.conf"
+  comprobar "lazyvim.json, copiado" test -f "$HOME/.config/nvim/lazyvim.json" -a ! -L "$HOME/.config/nvim/lazyvim.json"
   comprobar "ningún archivo de config/ se queda fuera" \
     igual "$(cd "$REPO/config" && find . -type f | sort)" "$(cd "$HOME/.config" && find . \( -type f -o -type l \) | sort)"
   comprobar ".bashrc con un solo bloque" bloques 1
@@ -149,7 +150,13 @@ caso_5() {
   echo 'mis tipos' > "$TMP/mimeapps"; mkdir -p "$HOME/.config/fuzzel"; echo 'mi fuzzel' > "$HOME/.config/fuzzel/fuzzel.ini"
   de_copia() { bash "$copia/instalar.sh" "$@" > "$TMP/salida" 2>&1 || { cat "$TMP/salida"; exit 1; }; }
   antes=$(foto)
+  sed -i 's#^\(COPIAS=.*\) nvim/lazyvim.json)#\1)#' "$copia/instalar.sh"     # Una versión que lo enlazaba
   de_copia
+  comprobar "antes, lazyvim.json era un enlace" test -L "$HOME/.config/nvim/lazyvim.json"
+  cp "$REPO/instalar.sh" "$copia/"
+  de_copia
+  comprobar "y ahora es una copia" igual "$(cat "$REPO/config/nvim/lazyvim.json")" "$(cat "$HOME/.config/nvim/lazyvim.json")"
+  comprobar "que ya no es un enlace" test ! -L "$HOME/.config/nvim/lazyvim.json"
   mv "$copia" "$TMP/repo-b"; copia=$TMP/repo-b          # El repositorio cambia de carpeta
   echo '# nuevo' >> "$copia/config/btop/btop.conf"      # Cambia un archivo copiado que nadie ha tocado
   echo 'nuevo' > "$copia/config/hypr/nuevo.conf"        # Aparece un archivo

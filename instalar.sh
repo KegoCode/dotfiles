@@ -28,8 +28,9 @@ REGISTRO=$ESTADO/registro             # Lo que ha puesto este script, para poder
 FECHA=$(date +%Y-%m-%d_%H-%M-%S)
 
 # Se copian en vez de enlazarse, porque los programas los reescriben por su cuenta:
-# btop al cerrarse y el sistema al elegir con qué programa se abre un archivo.
-COPIAS=(btop/btop.conf mimeapps.list)
+# btop al cerrarse, el sistema al elegir con qué programa se abre un archivo y LazyVim al
+# enseñar sus novedades. Con un enlace, el repositorio tendría siempre cambios sin commit.
+COPIAS=(btop/btop.conf mimeapps.list nvim/lazyvim.json)
 
 # Si ya existen, se apartan enteras: Neovim carga todos los archivos de su carpeta y
 # mezclaría los de otra configuración con estos.
@@ -179,6 +180,8 @@ copiar() {
         return 0
       fi
       hacer rm -- "$HOME/$ruta"       # Nadie lo ha tocado: se actualiza
+    elif [[ ${TIPO[$ruta]:-} == enlace && -L $HOME/$ruta && $(readlink "$HOME/$ruta") == "${DATO[$ruta]}" ]]; then
+      hacer rm -- "$HOME/$ruta"       # Enlace nuestro: antes se enlazaba y ahora se copia
     else
       guardar "$ruta"
     fi
