@@ -46,6 +46,7 @@ Está hecho para mi portátil. Revisa esto:
 
 | Qué | Dónde se cambia |
 |---|---|
+| Pantalla del portátil al 125 % (15,6" a 1920x1080) | `scale` de `eDP-1` en `config/hypr/hyprland.lua`. Con `"auto"` lo decide Hyprland |
 | Teclado latinoamericano | `kb_layout` en `config/hypr/hyprland.lua` |
 | Fecha en español de Colombia. Sin ese idioma en el sistema, no sale el reloj de la barra | Actívalo: descomenta `es_CO.UTF-8` en `/etc/locale.gen` y ejecuta `sudo locale-gen`. O cambia `locale` en `config/waybar/config.jsonc` |
 | Clic en la red abre `impala`, que necesita `iwd` | Con NetworkManager, cambia `foot impala` por `foot nmtui` en `config/waybar/config.jsonc` |
