@@ -36,10 +36,14 @@ abrir() { (setsid xdg-open "${1:-.}" &>/dev/null &); }   # Con su programa; "abr
 alias copiar=wl-copy pegar=wl-paste               # cat archivo | copiar
 alias lg=lazygit gst='git status' gd='git diff' gl='git log --oneline --graph --decorate -20'
 alias dcu='docker compose up -d' dcd='docker compose down' dps='docker ps'
-alias actualizar='paru -Syu'                      # Sistema y AUR
+alias actualizar='paru -Syu'                      # Sistema y AUR. En karch hace más: mira abajo
 alias puertos='sudo ss -tulpn'                    # Qué programa ocupa cada puerto
 
-# Solo en karch: el asistente que termina de configurar el sistema.
+# Solo en karch: cambios de karch y de estos dotfiles, programas nuevos y sistema.
+if [[ -e ~/karch/instalador/actualizar.sh ]]; then alias actualizar='bash ~/karch/instalador/actualizar.sh'; fi
+# Copias de seguridad cifradas: "copias" dice cómo están y qué se puede hacer.
+if [[ -e ~/karch/instalador/copias.sh ]]; then alias copias='bash ~/karch/instalador/copias.sh'; fi
+# El asistente que termina de configurar el sistema.
 if [[ -e ~/karch/instalador/primer-arranque.sh ]]; then
     alias primer-arranque='bash ~/karch/instalador/primer-arranque.sh'
     if [[ ! -e ~/.local/state/karch/primer-arranque ]]; then
