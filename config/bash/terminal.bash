@@ -43,6 +43,8 @@ alias puertos='sudo ss -tulpn'                    # Qué programa ocupa cada pue
 if [[ -e ~/karch/instalador/actualizar.sh ]]; then alias actualizar='bash ~/karch/instalador/actualizar.sh'; fi
 # Copias de seguridad cifradas: "copias" dice cómo están y qué se puede hacer.
 if [[ -e ~/karch/instalador/copias.sh ]]; then alias copias='bash ~/karch/instalador/copias.sh'; fi
+# Snapshots: "volver" los enseña y devuelve el sistema a uno de ellos.
+if [[ -e ~/karch/instalador/volver.sh ]]; then alias volver='bash ~/karch/instalador/volver.sh'; fi
 # El asistente que termina de configurar el sistema.
 if [[ -e ~/karch/instalador/primer-arranque.sh ]]; then
     alias primer-arranque='bash ~/karch/instalador/primer-arranque.sh'

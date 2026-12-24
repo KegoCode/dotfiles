@@ -90,7 +90,7 @@ Quita los enlaces y devuelve lo que había antes. Si cambiaste algo después de 
 | Impr Pant / Mayús+Impr Pant / Super+Impr Pant | Captura de la pantalla / de una zona / de una zona para dibujar encima |
 | Super+Ctrl+L / Super+M | Bloquear / menú de sesión |
 
-En la terminal: `ll`, `lt`, `z carpeta`, `lg` (lazygit), `gst`, `dcu` (docker compose up), `mkcd`, `abrir`, `copiar`, `actualizar`. Están todos en `config/bash/terminal.bash`. En karch, `actualizar` trae también los cambios de karch y de estos dotfiles, y `copias` maneja las copias de seguridad.
+En la terminal: `ll`, `lt`, `z carpeta`, `lg` (lazygit), `gst`, `dcu` (docker compose up), `mkcd`, `abrir`, `copiar`, `actualizar`. Están todos en `config/bash/terminal.bash`. En karch, `actualizar` trae también los cambios de karch y de estos dotfiles, `copias` maneja las copias de seguridad y `volver` devuelve el sistema a un snapshot anterior.
 
 ## Qué hay y dónde va
 
