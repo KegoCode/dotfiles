@@ -45,6 +45,7 @@ xdg-utils                     # La orden "abrir" de la terminal
 
 # --- Sonido, red, Bluetooth y teclas del portátil ---
 pipewire-pulse                # Volumen en la barra
+pipewire-jack                 # JACK sobre PipeWire. Lo pide mpv; sin esta línea, pacman elige jack2
 wireplumber                   # wpctl: teclas de volumen
 pavucontrol                   # Clic en el volumen de la barra
 impala                        # Clic en la red. Necesita iwd; con NetworkManager, mira el README
