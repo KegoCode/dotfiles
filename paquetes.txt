@@ -17,6 +17,7 @@ qt6-wayland                   # Programas Qt en Wayland
 # --- Barra, notificaciones y lanzador ---
 waybar
 mako
+systembus-notify              # Enseña los avisos del sistema, como los de earlyoom
 fuzzel
 libnotify                     # notify-send: avisos de volumen, brillo, batería y capturas
 power-profiles-daemon         # Perfil de energía en la barra

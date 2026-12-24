@@ -82,6 +82,7 @@ local menu        = "fuzzel"     -- Kego
 hl.on("hyprland.start", function ()
     hl.exec_cmd("waybar")                          -- barra superior
     hl.exec_cmd("mako")                            -- notificaciones
+    hl.exec_cmd("systembus-notify")                -- avisos del sistema: earlyoom, cuando cierra un programa por falta de memoria
     hl.exec_cmd("hypridle")                        -- atenúa, bloquea y suspende por inactividad
     hl.exec_cmd("hyprpaper")                       -- fondo: ~/.config/hypr/hyprpaper.conf
     hl.exec_cmd("hyprsunset")                      -- luz nocturna: ~/.config/hypr/hyprsunset.conf
