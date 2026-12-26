@@ -68,6 +68,7 @@ window#waybar {
 #power-profiles-daemon,
 #battery,
 #tray,
+#custom-actualizaciones,
 #custom-sesion {
     padding: 0 10px;
 }
@@ -97,6 +98,15 @@ window#waybar {
 #bluetooth.disabled,
 #bluetooth.off {
     color: @tenue;
+}
+
+/* Actualizaciones pendientes: gris; en amarillo si llevas más de dos semanas sin actualizar. */
+#custom-actualizaciones {
+    color: @tenue;
+}
+
+#custom-actualizaciones.atrasado {
+    color: @amarillo;
 }
 
 #custom-sesion {
