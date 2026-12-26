@@ -1,10 +1,14 @@
 # Comprueba cada PR antes de fusionarlo. Si algo falla, el PR sale en rojo.
 # Los cambios que solo tocan archivos .md no lo ejecutan.
-name: Comprobar PR
+# Cada semana comprueba también main con el Arch de ese día: una versión nueva de Hyprland o un
+# paquete retirado pueden estropearlo sin que aquí cambie nada. Si falla, GitHub avisa por correo.
+name: Comprobar dotfiles
 
 on:
   pull_request:
     paths-ignore: ["**.md"]
+  schedule:
+    - cron: "32 13 * * 1"   # Lunes a las 8:32 en Colombia (13:32 UTC)
   workflow_dispatch:        # Botón "Run workflow" para lanzarla a mano
 
 permissions:

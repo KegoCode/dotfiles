@@ -115,7 +115,7 @@ Los lenguajes que añadas en Neovim con `:LazyExtras` se guardan en esa copia. P
 
 Edita el archivo en `~/dotfiles` o en `~/.config`: es el mismo, salvo los tres que se copian. Un archivo nuevo dentro de `config/` se instala solo al repetir `./instalar.sh`. Si cambias un atajo, cámbialo también en `config/hypr/teclas.txt`.
 
-Cada PR se comprueba en GitHub: scripts, instalador, configuración de Hyprland y paquetes. Para hacerlo en tu equipo:
+GitHub comprueba cada PR, y `main` todos los lunes con el Arch de ese día: scripts, instalador, configuración de Hyprland y paquetes. Si falla, te avisa por correo. Para hacerlo en tu equipo:
 
 ```bash
 bash pruebas/probar-instalador.sh
