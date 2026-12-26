@@ -52,6 +52,8 @@ jobs:
           runuser -u prueba -- bash /home/prueba/dotfiles/pruebas/probar-instalador.sh
       - name: Número y aviso de actualizaciones
         run: runuser -u prueba -- bash /home/prueba/dotfiles/pruebas/probar-actualizaciones.sh
+      - name: Tapa cerrada con un monitor
+        run: runuser -u prueba -- bash /home/prueba/dotfiles/pruebas/probar-tapa.sh
 
   hyprland:
     name: Configuración de Hyprland

@@ -46,7 +46,7 @@ Está hecho para mi portátil. Revisa esto:
 
 | Qué | Dónde se cambia |
 |---|---|
-| Pantalla del portátil al 125 % (15,6" a 1920x1080) | `scale` de `eDP-1` en `config/hypr/hyprland.lua`. Con `"auto"` lo decide Hyprland |
+| Pantalla del portátil al 125 % (15,6" a 1920x1080) | `scale` de `eDP-1` en `config/hypr/hyprland.lua`. Con `"auto"` lo decide Hyprland. Si la tuya no se llama `eDP-1` (míralo con `hyprctl monitors`), cámbiala también en `config/hypr/scripts/tapa.sh` |
 | Teclado latinoamericano | `kb_layout` en `config/hypr/hyprland.lua` |
 | Fecha en español de Colombia. Sin ese idioma en el sistema, no sale el reloj de la barra | Actívalo: descomenta `es_CO.UTF-8` en `/etc/locale.gen` y ejecuta `sudo locale-gen`. O cambia `locale` en `config/waybar/config.jsonc` |
 | Clic en la red abre `impala`, que necesita `iwd` | Con NetworkManager, cambia `foot impala` por `foot nmtui` en `config/waybar/config.jsonc` |
@@ -64,6 +64,10 @@ cd ~/dotfiles && git pull && ./instalar.sh
 Recarga Hyprland con **Super+Ctrl+R**. Para la barra y las notificaciones, cierra la sesión y vuelve a entrar.
 
 La barra enseña cuántas actualizaciones del sistema y del AUR hay pendientes; sin ninguna, no se ve nada. Con un clic se abre una terminal y se actualiza. Si llevas más de dos semanas sin hacerlo, el número se pone amarillo y sale un aviso al día. Los días están en `config/hypr/scripts/actualizaciones.sh`.
+
+## Monitor externo
+
+Al conectar un monitor se usan las dos pantallas. Si cierras la tapa, la del portátil se apaga y sus ventanas pasan al monitor; al abrirla o desconectar el monitor, vuelve. Sin monitor, cerrar la tapa suspende el portátil. Lo hace `config/hypr/scripts/tapa.sh`.
 
 ## Deshacer
 
@@ -121,6 +125,7 @@ GitHub comprueba cada PR, y `main` todos los lunes con el Arch de ese día: scri
 
 ```bash
 bash pruebas/probar-instalador.sh
+bash pruebas/probar-tapa.sh
 bash pruebas/probar-actualizaciones.sh
 Hyprland --verify-config
 ```
