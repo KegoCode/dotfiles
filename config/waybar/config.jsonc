@@ -79,7 +79,7 @@
     "backlight": {
         "format": "󰃠  {percent}%",
         "on-scroll-up": "brightnessctl set 5%+",
-        "on-scroll-down": "brightnessctl set 5%-"
+        "on-scroll-down": "brightnessctl -n1% set 5%-"
     },
     "power-profiles-daemon": {
         "format": "{icon}",

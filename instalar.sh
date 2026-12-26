@@ -28,9 +28,10 @@ REGISTRO=$ESTADO/registro             # Lo que ha puesto este script, para poder
 FECHA=$(date +%Y-%m-%d_%H-%M-%S)
 
 # Se copian en vez de enlazarse, porque los programas los reescriben por su cuenta:
-# btop al cerrarse, el sistema al elegir con qué programa se abre un archivo y LazyVim al
-# enseñar sus novedades. Con un enlace, el repositorio tendría siempre cambios sin commit.
-COPIAS=(btop/btop.conf mimeapps.list nvim/lazyvim.json)
+# btop al cerrarse, nwg-look al cambiar el tema, el sistema al elegir con qué programa se abre un
+# archivo y LazyVim al enseñar sus novedades. Con un enlace, el repositorio tendría siempre
+# cambios sin commit.
+COPIAS=(btop/btop.conf gtk-3.0/settings.ini gtk-4.0/settings.ini mimeapps.list nvim/lazyvim.json)
 
 # Si ya existen, se apartan enteras: Neovim carga todos los archivos de su carpeta y
 # mezclaría los de otra configuración con estos.
