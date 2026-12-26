@@ -51,6 +51,13 @@ hl.monitor({
     position = "auto",
     scale    = 1,
 })
+-- Kego: con la tapa cerrada y un monitor conectado, la pantalla del portátil se apaga y todo pasa al
+-- monitor. El script mira cómo está la tapa, así que da igual qué haya cambiado.
+local tapa = "sh ~/.config/hypr/scripts/tapa.sh"
+for _, cambio in ipairs({ "hyprland.start", "config.reloaded", "monitor.added", "monitor.removed" }) do
+    hl.on(cambio, function () hl.exec_cmd(tapa) end)
+end
+hl.bind("switch:Lid Switch", hl.dsp.exec_cmd(tapa), { locked = true })
 
 
 ---------------------
