@@ -46,6 +46,8 @@ caso_1() {
   comprobar "Hyprland, enlazado" enlace hypr/hyprland.lua
   comprobar "Neovim, enlazado" enlace nvim/lua/plugins/karch.lua
   comprobar "btop.conf, copiado" test -f "$HOME/.config/btop/btop.conf" -a ! -L "$HOME/.config/btop/btop.conf"
+  comprobar "ajustes de GTK 3, copiados" test -f "$HOME/.config/gtk-3.0/settings.ini" -a ! -L "$HOME/.config/gtk-3.0/settings.ini"
+  comprobar "ajustes de GTK 4, copiados" test -f "$HOME/.config/gtk-4.0/settings.ini" -a ! -L "$HOME/.config/gtk-4.0/settings.ini"
   comprobar "lazyvim.json, copiado" test -f "$HOME/.config/nvim/lazyvim.json" -a ! -L "$HOME/.config/nvim/lazyvim.json"
   comprobar "ningún archivo de config/ se queda fuera" \
     igual "$(cd "$REPO/config" && find . -type f | sort)" "$(cd "$HOME/.config" && find . \( -type f -o -type l \) | sort)"
@@ -98,11 +100,15 @@ caso_3() {
   echo 'alias mio=ls' > "$HOME/.bashrc"
   instalar
   echo 'cpu_graph = "x"' >> "$HOME/.config/btop/btop.conf"
+  # Como nwg-look: escribe encima del de GTK 3; el de GTK 4 lo borra y lo crea de nuevo.
+  echo 'gtk-theme-name=Otro' >> "$HOME/.config/gtk-3.0/settings.ini"
+  rm "$HOME/.config/gtk-4.0/settings.ini"; echo 'gtk-theme-name=Otro' > "$HOME/.config/gtk-4.0/settings.ini"
   rm "$HOME/.config/foot/foot.ini"; echo 'otro foot' > "$HOME/.config/foot/foot.ini"
   echo 'alias nuevo=ls' >> "$HOME/.bashrc"
   echo 'bloqueo' > "$HOME/.config/nvim/lazy-lock.json"
   instalar
   comprobar "respeta el btop.conf que cambió btop" grep -q cpu_graph "$HOME/.config/btop/btop.conf"
+  comprobar "respeta el tema elegido con nwg-look" test "$(cat "$HOME"/.config/gtk-[34].0/settings.ini | grep -cx 'gtk-theme-name=Otro')" = 2
   comprobar "vuelve a enlazar foot.ini" enlace foot/foot.ini
   comprobar "y guarda el que había" grep -rqx 'otro foot' "$HOME/.local/state/dotfiles/reemplazado"
   comprobar ".bashrc sigue con un solo bloque" bloques 1

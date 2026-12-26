@@ -1,5 +1,5 @@
 - No borres `~/dotfiles`; los archivos de `~/.config` apuntan a él.
-- Mantén `btop.conf`, `mimeapps.list` y `lazyvim.json` como copias, no como enlaces; los programas los reescriben.
+- Mantén `btop.conf`, los `settings.ini` de GTK, `mimeapps.list` y `lazyvim.json` como copias, no como enlaces; los programas los reescriben.
 - Si cambias un atajo, actualiza también `config/hypr/teclas.txt`.
 - Para probar en tu equipo, ejecuta `bash pruebas/probar-instalador.sh` y `Hyprland --verify-config`. En Git Bash de Windows, pon `MSYS=winsymlinks:sys` delante de la primera: sin eso, los enlaces se crean como copias y la prueba falla.
 - Guarda los scripts y la configuración con finales de línea LF, también al editar desde Windows.
