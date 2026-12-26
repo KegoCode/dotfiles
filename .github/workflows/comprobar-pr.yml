@@ -73,6 +73,21 @@ jobs:
             Hyprland --verify-config -c /home/prueba/.config/hypr/hyprland.lua 2>&1 | tee /tmp/hyprland.log
           grep -q 'config ok' /tmp/hyprland.log
 
+  neovim:
+    name: Neovim
+    runs-on: ubuntu-latest
+    container: archlinux:latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Instalar Neovim
+        run: pacman -Syu --noconfirm --needed neovim git base-devel tree-sitter-cli ripgrep fd unzip npm > /tmp/pacman.log 2>&1 || { tail -n 30 /tmp/pacman.log; exit 1; }
+      - name: Plugins guardados y nvim-versiones
+        run: |
+          useradd -m prueba
+          cp -r . /home/prueba/dotfiles && chown -R prueba: /home/prueba/dotfiles
+          runuser -u prueba -- env HOME=/home/prueba bash /home/prueba/dotfiles/pruebas/probar-neovim.sh
+
   paquetes:
     name: Paquetes
     runs-on: ubuntu-latest

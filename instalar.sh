@@ -29,9 +29,9 @@ FECHA=$(date +%Y-%m-%d_%H-%M-%S)
 
 # Se copian en vez de enlazarse, porque los programas los reescriben por su cuenta:
 # btop al cerrarse, nwg-look al cambiar el tema, el sistema al elegir con qué programa se abre un
-# archivo y LazyVim al enseñar sus novedades. Con un enlace, el repositorio tendría siempre
+# archivo, LazyVim al enseñar sus novedades y Neovim al actualizar los plugins. Con un enlace, el repositorio tendría siempre
 # cambios sin commit.
-COPIAS=(btop/btop.conf gtk-3.0/settings.ini gtk-4.0/settings.ini mimeapps.list nvim/lazyvim.json)
+COPIAS=(btop/btop.conf gtk-3.0/settings.ini gtk-4.0/settings.ini mimeapps.list nvim/lazy-lock.json nvim/lazyvim.json)
 
 # Si ya existen, se apartan enteras: Neovim carga todos los archivos de su carpeta y
 # mezclaría los de otra configuración con estos.
@@ -176,6 +176,8 @@ copiar() {
       if [[ $actual == "$nueva" || $actual != "${DATO[$ruta]}" ]]; then
         if [[ $actual != "$nueva" && $nueva != "${DATO[$ruta]}" ]]; then
           decir "  conservar ~/$ruta: ha cambiado desde que se copió. Para usar el del repositorio, bórralo y repite."
+        elif [[ $actual == "$nueva" && $nueva != "${DATO[$ruta]}" ]]; then
+          anotar copia "$ruta" "$nueva"     # Lo has llevado tú al repositorio: vuelve a ser una copia sin cambios
         fi
         IGUALES=$(( IGUALES + 1 ))
         return 0
@@ -191,6 +193,9 @@ copiar() {
   anotar copia "$ruta" "$nueva"
   hacer cp -- "$origen" "$HOME/$ruta"
   CAMBIOS=$(( CAMBIOS + 1 ))
+  if [[ $1 == nvim/lazy-lock.json && -d $HOME/.local/share/nvim/lazy ]]; then
+    decir "            Son otras versiones de los plugins de Neovim. Para ponerlas:  nvim-versiones volver"
+  fi
 }
 
 # Archivos que puso una versión anterior y que ya no están en el repositorio.

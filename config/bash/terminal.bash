@@ -38,6 +38,7 @@ alias lg=lazygit gst='git status' gd='git diff' gl='git log --oneline --graph --
 alias dcu='docker compose up -d' dcd='docker compose down' dps='docker ps'
 alias actualizar='paru -Syu'                      # Sistema y AUR. En karch hace más: mira abajo
 alias puertos='sudo ss -tulpn'                    # Qué programa ocupa cada puerto
+alias nvim-versiones='bash ~/.config/bash/nvim-versiones.sh'   # Volver atrás si un plugin de Neovim falla
 
 # Solo en karch: cambios de karch y de estos dotfiles, programas nuevos y sistema.
 if [[ -e ~/karch/instalador/actualizar.sh ]]; then alias actualizar='bash ~/karch/instalador/actualizar.sh'; fi
