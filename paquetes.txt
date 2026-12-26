@@ -21,6 +21,8 @@ systembus-notify              # Enseña los avisos del sistema, como los de earl
 fuzzel
 libnotify                     # notify-send: avisos de volumen, brillo, batería y capturas
 power-profiles-daemon         # Perfil de energía en la barra
+pacman-contrib                # checkupdates: actualizaciones pendientes en la barra
+fakeroot                      # Lo necesita checkupdates
 
 # --- Programas de los atajos ---
 alacritty                     # Super+Enter

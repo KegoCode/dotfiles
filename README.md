@@ -63,6 +63,8 @@ cd ~/dotfiles && git pull && ./instalar.sh
 
 Recarga Hyprland con **Super+Ctrl+R**. Para la barra y las notificaciones, cierra la sesión y vuelve a entrar.
 
+La barra enseña cuántas actualizaciones del sistema y del AUR hay pendientes; sin ninguna, no se ve nada. Con un clic se abre una terminal y se actualiza. Si llevas más de dos semanas sin hacerlo, el número se pone amarillo y sale un aviso al día. Los días están en `config/hypr/scripts/actualizaciones.sh`.
+
 ## Deshacer
 
 ```bash
@@ -119,6 +121,7 @@ GitHub comprueba cada PR, y `main` todos los lunes con el Arch de ese día: scri
 
 ```bash
 bash pruebas/probar-instalador.sh
+bash pruebas/probar-actualizaciones.sh
 Hyprland --verify-config
 ```
 

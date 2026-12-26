@@ -12,6 +12,7 @@
         "clock"
     ],
     "modules-right": [
+        "custom/actualizaciones",
         "network",
         "bluetooth",
         "pulseaudio",
@@ -108,6 +109,13 @@
     },
     "tray": {
         "spacing": 8
+    },
+    "custom/actualizaciones": {
+        "exec": "sh ~/.config/hypr/scripts/actualizaciones.sh",
+        "return-type": "json",
+        "interval": 300,
+        "signal": 8,
+        "on-click": "sh ~/.config/hypr/scripts/actualizaciones.sh abrir"
     },
     "custom/sesion": {
         "format": "󰐥",

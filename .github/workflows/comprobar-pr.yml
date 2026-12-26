@@ -50,6 +50,8 @@ jobs:
           useradd -m prueba
           cp -r . /home/prueba/dotfiles && chown -R prueba: /home/prueba/dotfiles
           runuser -u prueba -- bash /home/prueba/dotfiles/pruebas/probar-instalador.sh
+      - name: Número y aviso de actualizaciones
+        run: runuser -u prueba -- bash /home/prueba/dotfiles/pruebas/probar-actualizaciones.sh
 
   hyprland:
     name: Configuración de Hyprland
