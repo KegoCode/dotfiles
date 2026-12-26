@@ -105,7 +105,7 @@ caso_3() {
   rm "$HOME/.config/gtk-4.0/settings.ini"; echo 'gtk-theme-name=Otro' > "$HOME/.config/gtk-4.0/settings.ini"
   rm "$HOME/.config/foot/foot.ini"; echo 'otro foot' > "$HOME/.config/foot/foot.ini"
   echo 'alias nuevo=ls' >> "$HOME/.bashrc"
-  echo 'bloqueo' > "$HOME/.config/nvim/lazy-lock.json"
+  echo 'ajeno' > "$HOME/.config/nvim/ajeno.json"
   instalar
   comprobar "respeta el btop.conf que cambió btop" grep -q cpu_graph "$HOME/.config/btop/btop.conf"
   comprobar "respeta el tema elegido con nwg-look" test "$(cat "$HOME"/.config/gtk-[34].0/settings.ini | grep -cx 'gtk-theme-name=Otro')" = 2
@@ -117,7 +117,7 @@ caso_3() {
   comprobar "y conserva lo añadido después" igual $'alias mio=ls\nalias nuevo=ls' "$(grep . "$HOME/.bashrc")"
   comprobar "guarda el .bashrc de antes de instalar" igual 'alias mio=ls' "$(cat "$HOME"/.local/state/dotfiles/reemplazado/*/.bashrc)"
   comprobar "guarda el btop.conf cambiado" grep -rq cpu_graph "$HOME/.local/state/dotfiles/reemplazado"
-  comprobar "no borra archivos ajenos" test -f "$HOME/.config/nvim/lazy-lock.json"
+  comprobar "no borra archivos ajenos" test -f "$HOME/.config/nvim/ajeno.json"
 }
 
 caso_4() {
@@ -167,9 +167,17 @@ caso_5() {
   echo '# nuevo' >> "$copia/config/btop/btop.conf"      # Cambia un archivo copiado que nadie ha tocado
   echo 'nuevo' > "$copia/config/hypr/nuevo.conf"        # Aparece un archivo
   rm "$copia/config/fuzzel/fuzzel.ini"                  # Y desaparece otro
+  mkdir -p "$HOME/.local/share/nvim/lazy"
+  echo 'versiones nuevas' > "$copia/config/nvim/lazy-lock.json"
   de_copia
   comprobar "los enlaces apuntan a la carpeta nueva" test "$(readlink "$HOME/.config/hypr/hyprland.lua")" = "$copia/config/hypr/hyprland.lua"
   comprobar "actualiza el archivo copiado" grep -qx '# nuevo' "$HOME/.config/btop/btop.conf"
+  comprobar "avisa de que hay otras versiones de los plugins" salida "nvim-versiones volver"
+  # Neovim cambia la lista, la guardas en el repositorio y más tarde llega otra de GitHub.
+  echo 'las mías' | tee "$HOME/.config/nvim/lazy-lock.json" > "$copia/config/nvim/lazy-lock.json"; de_copia
+  echo 'otras' > "$copia/config/nvim/lazy-lock.json"; de_copia
+  comprobar "lo que guardaste en el repositorio se sigue actualizando" grep -qx 'otras' "$HOME/.config/nvim/lazy-lock.json"
+  rm -r "$HOME/.local/share"
   comprobar "enlaza el archivo nuevo" test -L "$HOME/.config/hypr/nuevo.conf"
   comprobar "devuelve el original del que desaparece" grep -qx 'mi fuzzel' "$HOME/.config/fuzzel/fuzzel.ini"
   comprobar "sin copias innecesarias" test ! -e "$HOME/.local/state/dotfiles/reemplazado"

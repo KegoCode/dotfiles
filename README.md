@@ -113,20 +113,33 @@ Cada archivo de `config/` va a la misma ruta de `~/.config/`:
 | `config/gtk-3.0/`, `config/gtk-4.0/` | Modo oscuro en los programas GTK |
 | `config/mimeapps.list` | Con qué programa se abre cada archivo |
 
-Son enlaces, menos `btop.conf`, los dos `settings.ini` de GTK, `mimeapps.list` y `lazyvim.json`, que se copian porque los programas los reescriben. Si uno de ellos ha cambiado, el instalador lo respeta.
+Son enlaces, menos `btop.conf`, los dos `settings.ini` de GTK, `mimeapps.list`, `lazyvim.json` y `lazy-lock.json`, que se copian porque los programas los reescriben. Si uno de ellos ha cambiado, el instalador lo respeta.
 
 Los lenguajes que añadas en Neovim con `:LazyExtras` se guardan en esa copia. Para llevarlos a tus otros equipos: `cp ~/.config/nvim/lazyvim.json ~/dotfiles/config/nvim/` y haz commit.
+
+## Plugins de Neovim
+
+Neovim instala las versiones guardadas en `config/nvim/lazy-lock.json`, que se han probado juntas. Para actualizarlos, `:Lazy update` cuando quieras. Después:
+
+```bash
+nvim-versiones           # qué plugins no están en la versión guardada
+nvim-versiones volver    # si algo falla, pone otra vez las guardadas
+nvim-versiones guardar   # si va bien unos días, guarda las nuevas: falta el commit
+```
+
+Los servidores de lenguajes, que se ven con `:Mason`, no entran en la lista.
 
 ## Cambiar algo
 
 Edita el archivo en `~/dotfiles` o en `~/.config`: es el mismo, salvo los que se copian. Un archivo nuevo dentro de `config/` se instala solo al repetir `./instalar.sh`. Si cambias un atajo, cámbialo también en `config/hypr/teclas.txt`.
 
-GitHub comprueba cada PR, y `main` todos los lunes con el Arch de ese día: scripts, instalador, configuración de Hyprland y paquetes. Si falla, te avisa por correo. Para hacerlo en tu equipo:
+GitHub comprueba cada PR, y `main` todos los lunes con el Arch de ese día: scripts, instalador, configuración de Hyprland, Neovim con sus plugins y paquetes. Si falla, te avisa por correo. Para hacerlo en tu equipo:
 
 ```bash
 bash pruebas/probar-instalador.sh
 bash pruebas/probar-tapa.sh
 bash pruebas/probar-actualizaciones.sh
+bash pruebas/probar-neovim.sh
 Hyprland --verify-config
 ```
 
