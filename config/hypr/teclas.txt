@@ -22,6 +22,7 @@ Super + Mayús + S             Llevar la ventana al escritorio oculto
 Super + B                     Mostrar u ocultar la barra
 Super + Mayús + V             Historial del portapapeles
 Super + Mayús + C             Copiar el color de un punto de la pantalla
+Super + Mayús + T             Copiar el texto de una zona: de una imagen, un vídeo…
 Impr Pant                     Captura de toda la pantalla
 Mayús + Impr Pant             Captura de una zona
 Super + Impr Pant             Captura de una zona para dibujar encima

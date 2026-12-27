@@ -329,6 +329,7 @@ hl.bind(mainMod .. " + E",             hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + SHIFT + E",     hl.dsp.exec_cmd("foot yazi")) -- foot muestra las imágenes
 hl.bind(mainMod .. " + SHIFT + V",     hl.dsp.exec_cmd("cliphist list | fuzzel --dmenu --prompt 'Portapapeles: ' | cliphist decode | wl-copy"))
 hl.bind(mainMod .. " + SHIFT + C",     hl.dsp.exec_cmd("hyprpicker -a -n")) -- copia el color de un punto
+hl.bind(mainMod .. " + SHIFT + T",     hl.dsp.exec_cmd("sh ~/.config/hypr/scripts/texto.sh")) -- copia el texto de una zona
 
 -- Kego: capturas
 hl.bind("Print",               hl.dsp.exec_cmd("sh ~/.config/hypr/scripts/captura.sh pantalla"))
