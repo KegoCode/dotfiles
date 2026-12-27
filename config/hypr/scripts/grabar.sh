@@ -26,8 +26,11 @@ sleep 0.2      # Para que no salga el marco con el que se elige la zona
 # systemd-inhibit: que la pantalla no se bloquee ni se apague mientras tanto.
 # -D: sin esto espera a que cambie algo en la pantalla, y con ella quieta tarda en terminar.
 # yuv420p: el formato de color que abren casi todos los programas y los móviles.
+# Las opciones de bt709 y tv dicen cómo están guardados los colores: sin ellas se ven lavados.
 systemd-inhibit --what=idle --who=karch --why="Grabando la pantalla" \
     wf-recorder -D -y -g "$zona" -f "$archivo" -r 30 -x yuv420p -p preset=veryfast -p crf=23 \
+    -F scale=out_range=tv:out_color_matrix=bt709 -p color_range=tv \
+    -p colorspace=bt709 -p color_primaries=bt709 -p color_trc=bt709 \
     --audio=@DEFAULT_MONITOR@ </dev/null >"$registro" 2>&1 &
 sleep 0.5
 pkill -RTMIN+9 -x waybar
