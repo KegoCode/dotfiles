@@ -1,6 +1,6 @@
 # dotfiles
 
-Mi escritorio para Arch Linux: Hyprland, barra, lanzador, terminal y Neovim. Cian `#33ccff` y verde `#00ff99` sobre `#0b0e14`, con atajos al estilo de Qtile. Nació en [karch](https://github.com/KegoCode/karch), pero funciona en cualquier Arch con Hyprland 0.57 o posterior.
+Mi escritorio para Arch Linux: Hyprland, barra, lanzador, terminal y Neovim. Cian `#33ccff` y verde `#00ff99` sobre `#0b0e14`, con atajos al estilo de Qtile. Nació en karch, mi propio Arch Linux, pero funciona en cualquier Arch con Hyprland 0.57 o posterior.
 
 ![Escritorio con fastfetch, una terminal y btop](capturas/escritorio.png)
 
@@ -10,12 +10,9 @@ Mi escritorio para Arch Linux: Hyprland, barra, lanzador, terminal y Neovim. Cia
 
 ## Instalar
 
-El repositorio es privado, así que primero hay que iniciar sesión en GitHub:
-
 ```bash
-sudo pacman -S --needed git github-cli
-gh auth login
-gh repo clone KegoCode/dotfiles ~/dotfiles
+sudo pacman -S --needed git
+git clone https://github.com/KegoCode/dotfiles.git ~/dotfiles
 cd ~/dotfiles
 ```
 
@@ -144,7 +141,9 @@ bash pruebas/probar-neovim.sh
 Hyprland --verify-config
 ```
 
-## Créditos
+## Licencia y créditos
+
+Puedes usarlo, cambiarlo y compartirlo con la [licencia MIT](LICENSE). Estos archivos parten de otros proyectos y esas partes conservan su licencia, que está en [`licencias/`](licencias):
 
 - `hyprland.lua`, `hyprlock.conf` y `hypridle.conf` parten de los ejemplos oficiales de [Hyprland](https://github.com/hyprwm/Hyprland), [hyprlock](https://github.com/hyprwm/hyprlock) y [hypridle](https://github.com/hyprwm/hypridle) (licencia BSD de 3 cláusulas).
 - `nvim/lua/config/lazy.lua` parte de la [plantilla de LazyVim](https://github.com/LazyVim/starter) (licencia Apache 2.0).
