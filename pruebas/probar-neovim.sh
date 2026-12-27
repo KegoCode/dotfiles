@@ -43,6 +43,10 @@ cambiar_uno() {
   [[ $(git -C "$PLUGINS/tokyonight.nvim" rev-parse HEAD) == 2cd12582c98a3552032824ffa67fd44b4d81184a ]]
 }
 
+# Un plugin que solo conoce LazyVim, en una versión antigua (nui.nvim 0.4.0): así se nota si al instalar
+# se pone la última en lugar de la guardada.
+sed -i -E 's/("nui.nvim".*"commit": ")[0-9a-f]+/\1f535005e6ad1016383f24e39559833759453564e/' "$REPO/config/nvim/lazy-lock.json"
+
 nvim --version | head -n 1
 bash "$REPO/instalar.sh" >/dev/null 2>&1 || { echo "instalar.sh terminó con error"; exit 1; }
 timeout 300 nvim --headless "+Lazy! restore" +qa > "$TMP/restore.log" 2>&1 || { tail -n 15 "$TMP/restore.log"; exit 1; }
