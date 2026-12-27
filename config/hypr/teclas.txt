@@ -25,6 +25,7 @@ Super + Mayús + C             Copiar el color de un punto de la pantalla
 Impr Pant                     Captura de toda la pantalla
 Mayús + Impr Pant             Captura de una zona
 Super + Impr Pant             Captura de una zona para dibujar encima
+Super + Mayús + Impr Pant     Grabar la pantalla en vídeo; otra vez para terminar
 Super + Ctrl + L              Bloquear la pantalla
 Super + Ctrl + R              Recargar la configuración de Hyprland
 Super + Ctrl + Q              Cerrar sesión

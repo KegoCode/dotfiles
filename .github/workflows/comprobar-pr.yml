@@ -54,6 +54,8 @@ jobs:
         run: runuser -u prueba -- bash /home/prueba/dotfiles/pruebas/probar-actualizaciones.sh
       - name: Tapa cerrada con un monitor
         run: runuser -u prueba -- bash /home/prueba/dotfiles/pruebas/probar-tapa.sh
+      - name: Grabar la pantalla
+        run: runuser -u prueba -- bash /home/prueba/dotfiles/pruebas/probar-grabar.sh
 
   hyprland:
     name: Configuración de Hyprland

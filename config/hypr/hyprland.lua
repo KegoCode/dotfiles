@@ -334,6 +334,7 @@ hl.bind(mainMod .. " + SHIFT + C",     hl.dsp.exec_cmd("hyprpicker -a -n")) -- c
 hl.bind("Print",               hl.dsp.exec_cmd("sh ~/.config/hypr/scripts/captura.sh pantalla"))
 hl.bind("SHIFT + Print",       hl.dsp.exec_cmd("sh ~/.config/hypr/scripts/captura.sh zona"))
 hl.bind(mainMod .. " + Print", hl.dsp.exec_cmd("sh ~/.config/hypr/scripts/captura.sh editar"))
+hl.bind(mainMod .. " + SHIFT + Print", hl.dsp.exec_cmd("sh ~/.config/hypr/scripts/grabar.sh")) -- otra vez para terminar
 
 -- Kego: sesión y ayuda
 hl.bind(mainMod .. " + F1",         hl.dsp.exec_cmd("sh ~/.config/hypr/scripts/teclas.sh"))      -- chuleta de teclas
