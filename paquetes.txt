@@ -44,6 +44,9 @@ wf-recorder                   # Super+Mayús+Impr Pant: grabar la pantalla
 hyprpicker                    # Super+Mayús+C: copiar un color
 wl-clipboard                  # Portapapeles, también para Neovim
 cliphist                      # Super+Mayús+V: historial
+tesseract                     # Super+Mayús+T: copiar el texto de una zona
+tesseract-data-spa            # Para leer español
+tesseract-data-eng            # Para leer inglés
 xdg-user-dirs                 # Carpeta Imágenes, donde se guardan las capturas
 xdg-utils                     # La orden "abrir" de la terminal
 

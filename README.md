@@ -90,6 +90,7 @@ Quita los enlaces y devuelve lo que había antes. Si cambiaste algo después de 
 | Super+1…0 | Ir a un escritorio; con Mayús, llevar la ventana |
 | Super+B | Mostrar u ocultar la barra |
 | Super+Mayús+V | Historial del portapapeles |
+| Super+Mayús+T | Copiar el texto de una zona de la pantalla, aunque sea una imagen o un vídeo |
 | Impr Pant / Mayús+Impr Pant / Super+Impr Pant | Captura de la pantalla / de una zona / de una zona para dibujar encima |
 | Super+Mayús+Impr Pant | Grabar la pantalla: arrastra para elegir una zona o haz clic para grabarla entera. Con el mismo atajo termina. Va a `~/Vídeos/Grabaciones`, con el sonido del equipo |
 | Super+Ctrl+L / Super+M | Bloquear / menú de sesión |
