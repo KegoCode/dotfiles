@@ -40,6 +40,7 @@ file-roller                   # Archivos comprimidos
 grim                          # Impr Pant
 slurp                         # Mayús+Impr Pant: elegir una zona
 satty                         # Super+Impr Pant: dibujar sobre la captura
+wf-recorder                   # Super+Mayús+Impr Pant: grabar la pantalla
 hyprpicker                    # Super+Mayús+C: copiar un color
 wl-clipboard                  # Portapapeles, también para Neovim
 cliphist                      # Super+Mayús+V: historial

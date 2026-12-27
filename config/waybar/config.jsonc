@@ -12,6 +12,7 @@
         "clock"
     ],
     "modules-right": [
+        "custom/grabando",
         "custom/actualizaciones",
         "network",
         "bluetooth",
@@ -109,6 +110,13 @@
     },
     "tray": {
         "spacing": 8
+    },
+    "custom/grabando": {
+        "exec": "sh ~/.config/hypr/scripts/grabar.sh barra",
+        "return-type": "json",
+        "interval": "once",
+        "signal": 9,
+        "on-click": "sh ~/.config/hypr/scripts/grabar.sh"
     },
     "custom/actualizaciones": {
         "exec": "sh ~/.config/hypr/scripts/actualizaciones.sh",

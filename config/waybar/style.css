@@ -68,6 +68,7 @@ window#waybar {
 #power-profiles-daemon,
 #battery,
 #tray,
+#custom-grabando,
 #custom-actualizaciones,
 #custom-sesion {
     padding: 0 10px;
@@ -98,6 +99,11 @@ window#waybar {
 #bluetooth.disabled,
 #bluetooth.off {
     color: @tenue;
+}
+
+/* Solo se ve mientras se graba la pantalla. */
+#custom-grabando {
+    color: @rojo;
 }
 
 /* Actualizaciones pendientes: gris; en amarillo si llevas más de dos semanas sin actualizar. */

@@ -91,6 +91,7 @@ Quita los enlaces y devuelve lo que había antes. Si cambiaste algo después de 
 | Super+B | Mostrar u ocultar la barra |
 | Super+Mayús+V | Historial del portapapeles |
 | Impr Pant / Mayús+Impr Pant / Super+Impr Pant | Captura de la pantalla / de una zona / de una zona para dibujar encima |
+| Super+Mayús+Impr Pant | Grabar la pantalla: arrastra para elegir una zona o haz clic para grabarla entera. Con el mismo atajo termina. Va a `~/Vídeos/Grabaciones`, con el sonido del equipo |
 | Super+Ctrl+L / Super+M | Bloquear / menú de sesión |
 
 En la terminal: `ll`, `lt`, `z carpeta`, `lg` (lazygit), `gst`, `dcu` (docker compose up), `mkcd`, `abrir`, `copiar`, `actualizar`. Están todos en `config/bash/terminal.bash`. En karch, `actualizar` trae también los cambios de karch y de estos dotfiles, `copias` maneja las copias de seguridad y `volver` devuelve el sistema a un snapshot anterior.
