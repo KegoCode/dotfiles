@@ -53,6 +53,7 @@ rm "$TMP/cancela"
 bien "sin grabar, la barra no enseña nada" test -z "$(barra)"
 sh "$GUION" & guion=$!
 bien "empieza a grabar" espera test -e "$TMP/graba"
+bien "sin esperar a que cambie la pantalla" grep -q -- "^-D " "$TMP/orden"
 bien "la zona elegida" grep -q -- "-g 10,20 300x200 " "$TMP/orden"
 bien "la barra lo enseña" grep -q '"tooltip": "Grabando la pantalla' <<<"$(barra)"
 bien "con el mismo atajo termina" sh "$GUION"

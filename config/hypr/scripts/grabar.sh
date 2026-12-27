@@ -24,9 +24,10 @@ registro="${XDG_RUNTIME_DIR:-/tmp}/karch-grabacion.log"
 
 sleep 0.2      # Para que no salga el marco con el que se elige la zona
 # systemd-inhibit: que la pantalla no se bloquee ni se apague mientras tanto.
-# yuv420p: el formato que abren todos los programas, los móviles y WhatsApp.
+# -D: sin esto espera a que cambie algo en la pantalla, y con ella quieta tarda en terminar.
+# yuv420p: el formato de color que abren casi todos los programas y los móviles.
 systemd-inhibit --what=idle --who=karch --why="Grabando la pantalla" \
-    wf-recorder -y -g "$zona" -f "$archivo" -r 30 -x yuv420p -p preset=veryfast -p crf=23 \
+    wf-recorder -D -y -g "$zona" -f "$archivo" -r 30 -x yuv420p -p preset=veryfast -p crf=23 \
     --audio=@DEFAULT_MONITOR@ </dev/null >"$registro" 2>&1 &
 sleep 0.5
 pkill -RTMIN+9 -x waybar
